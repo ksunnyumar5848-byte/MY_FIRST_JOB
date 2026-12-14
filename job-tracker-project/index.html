@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JobTrack: Job Application Tracker</title>
+<meta name="claude:search" content="A job application tracker with register and login. Add applications, move them on a Kanban board, track interviews, goals and monthly charts, and back up data. A clean navy and blue design with a sidebar.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="auth" class="auth">
+  <div class="box">
+    <h1 id="authTitle">Create your account</h1>
+    <form id="authForm">
+      <label id="nameRow">Full name<input id="uname" autocomplete="name"></label>
+      <label>Email<input id="email" type="email" required autocomplete="email"></label>
+      <label>Password<input id="pass" type="password" minlength="6" required></label>
+      <p class="msg" id="authMsg" role="alert"></p>
+      <button class="primary" id="authBtn">Register</button>
+    </form>
+    <button class="link" id="swap">Already registered? Log in</button>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <aside><strong>JobTrack</strong>
+    <button data-v="dash" aria-current="page">Dashboard</button><button data-v="apps">Applications</button><button data-v="kanban">Board</button><button data-v="prep">Interviews</button><button data-v="profile">Profile and data</button>
+    <span id="who"></span><button id="theme">Theme</button><button id="logout">Log out</button>
+  </aside>
+  <main>
+    <div class="row"><h1 id="page">Dashboard</h1><button class="primary" id="add">Add application</button></div>
+    <section class="view" id="v-dash">
+    <div class="grid" id="stats"></div>
+    <div class="pipe" id="pipe"></div>
+    <div class="box"><h2>Weekly goal</h2><p id="goalText"></p><progress id="goalBar" aria-label="Weekly goal progress"></progress></div>
+    <div class="grid"><div class="box"><h2>Applications by month</h2><div id="monthly"></div></div><div class="box"><h2>Applications by source</h2><div id="sources"></div></div><div class="box"><h2>Recent activity</h2><ul id="activity"></ul></div></div>
+    </section>
+    <section class="view" id="v-apps" hidden>
+    <div class="tools">
+      <input id="search" placeholder="Search company, role or location" aria-label="Search">
+      <select id="filter" aria-label="Filter by status"></select>
+      <select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="co">Company A to Z</option></select>
+    </div>
+    <div class="box scroll" id="list"></div>
+    </section>
+    <section class="view" id="v-kanban" hidden><p>Drag a card to another column to change its status. On touch screens, use the status menu in Applications.</p><div class="board" id="board"></div></section>
+    <section class="view" id="v-prep" hidden>
+    <div class="box"><h2>Upcoming interviews and follow-ups</h2><ul id="upcoming"></ul></div>
+    <div class="box"><h2>Interview preparation checklist</h2><div id="checks"></div></div>
+    </section>
+    <section class="view" id="v-profile" hidden>
+    <form class="box view" id="profile"><h2>Your profile</h2><div class="two"><label>Target role<input name="target"></label><label>Weekly application goal<input name="goal" type="number" min="1" value="5"></label></div><label>Key skills<textarea name="skills" rows="2"></textarea></label><button class="primary">Save profile</button></form>
+    <div class="box view"><h2>Backup and restore</h2><p>Show your data, copy the text and keep it safe. To restore, paste it here.</p><textarea id="backup" rows="5" aria-label="Backup data"></textarea><div class="row"><button id="export">Show backup</button><button id="import">Restore backup</button></div><p id="note" role="status"></p></div>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg">
+  <h2 id="dlgTitle">Add application</h2>
+  <form id="jobForm">
+    <div class="two">
+      <label>Company<input name="company" required></label>
+      <label>Job role<input name="role" required></label>
+      <label>Location<input name="location"></label>
+      <label>Salary<input name="salary"></label>
+      <label>Status<select name="status"></select></label>
+      <label>Applied on<input name="applied" type="date" required></label>
+      <label>Interview date and time<input name="interview" type="datetime-local"></label>
+      <label>Interview round<select name="round"><option value="">Not set</option><option>HR</option><option>Technical</option><option>Managerial</option><option>Final</option></select></label>
+      <label>Follow-up date<input name="follow" type="date"></label>
+      <label>Job link<input name="url" type="url" placeholder="https://"></label>
+      <label>Priority<select name="priority"><option>Medium</option><option>High</option><option>Low</option></select></label>
+      <label>Source<select name="source"><option>LinkedIn</option><option>Naukri</option><option>Company website</option><option>Referral</option><option>Campus</option><option>Other</option></select></label>
+    </div>
+    <label>Notes<textarea name="notes" rows="3"></textarea></label>
+    <div class="row"><button type="button" id="cancel">Cancel</button><button class="primary">Save application</button></div>
+  </form>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
